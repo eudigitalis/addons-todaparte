@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afiliados Links - Extensão Firefox</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 2rem; }
+    h1 { margin-bottom: 0.5rem; }
+    .version { color: #888; margin-bottom: 1.5rem; }
+    .description { margin-bottom: 2rem; line-height: 1.6; }
+    .install-btn { display: inline-block; background: #ff6600; color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+    .install-btn:hover { background: #e55a00; }
+    .instructions { margin-top: 2rem; background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .instructions h2 { margin-bottom: 1rem; font-size: 1.1rem; }
+    .instructions ol { padding-left: 1.5rem; line-height: 2; }
+    .back { display: inline-block; margin-bottom: 1rem; color: #666; text-decoration: none; }
+    .back:hover { color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../" class="back">&larr; Voltar</a>
+    <h1>Afiliados Links</h1>
+    <p class="version" id="version">Carregando versão...</p>
+    <p class="description">Importe e sincronize links de afiliados do Mercado Livre com o sistema Toda Parte. Acompanhe preços, comissões e status dos produtos diretamente do navegador.</p>
+
+    <a href="#" class="install-btn" id="install-link">Instalar no Firefox</a>
+
+    <div class="instructions">
+      <h2>Como instalar</h2>
+      <ol>
+        <li>Clique no botão acima</li>
+        <li>O Firefox vai pedir permissão para instalar</li>
+        <li>Clique em "Adicionar"</li>
+        <li>A extensão aparecerá na barra de ferramentas</li>
+      </ol>
+      <p style="margin-top: 1rem; color: #888; font-size: 0.9rem;">
+        Atualizações são automáticas. O Firefox verifica novas versões periodicamente.
+      </p>
+    </div>
+  </div>
+  <script>
+    fetch('updates.json')
+      .then(r => r.json())
+      .then(data => {
+        const updates = data.addons['afiliado@todaparte.com'].updates;
+        const latest = updates[updates.length - 1];
+        document.getElementById('version').textContent = 'v' + latest.version;
+        document.getElementById('install-link').href = latest.update_link;
+      })
+      .catch(() => {
+        document.getElementById('version').textContent = '';
+      });
+  </script>
+</body>
+</html>

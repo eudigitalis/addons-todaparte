@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "afiliado@todaparte.com": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/eudigitalis/addons-todaparte/releases/download/afiliados-v1.0.0/afiliados-1.0.0.xpi",
+          "update_hash": "sha256:PENDING",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "91.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
