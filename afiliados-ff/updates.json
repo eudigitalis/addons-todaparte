@@ -5,7 +5,7 @@
         {
           "version": "1.0.0",
           "update_link": "https://github.com/eudigitalis/addons-todaparte/releases/download/afiliados-ff-v1.0.0/afiliados-ff-1.0.0.xpi",
-          "update_hash": "sha256:PENDING",
+          "update_hash": "sha256:a9d57e82bae7f5a00359ecc8dfe600454aa10dda18a2b142646cca1ae8238676",
           "applications": {
             "gecko": {
               "strict_min_version": "140.0"
